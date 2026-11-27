@@ -81,7 +81,7 @@ export const TRANSLATIONS = {
     modeDetailed: 'ခွဲထည့်မည်',
   },
   en: {
-    appName: 'Shinn-Ml',
+    appName: 'Shinn-Mal',
     appSubtitle: 'Split shared expenses fairly with friends in seconds',
     step1Badge: 'Step 1',
     step1Title: 'Number of People',
