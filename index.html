@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="my">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shinn-Mal • ရှင်းမယ် — Bill Splitter</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">฿</div>
+        <div>
+          <h1 class="brand-title" id="brandTitle">ရှင်းမယ် <span class="brand-en">Shinn-Mal</span></h1>
+          <p class="brand-subtitle" id="brandSubtitle">သူငယ်ချင်းတွေ စိုက်ငွေ အလွယ်တကူ ရှင်းလင်းတွက်ချက်စက်</p>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <label class="control-pill">
+          <span id="currencyLabel" class="control-label">ငွေကြေး</span>
+          <select id="currencySelect" class="select-inline" aria-label="Currency">
+            <option value="MMK">Ks (MMK)</option>
+            <option value="THB">฿ (THB)</option>
+            <option value="USD">$ (USD)</option>
+            <option value="SGD">S$ (SGD)</option>
+          </select>
+        </label>
+
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" data-lang="my">မြန်မာ</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-grid">
+      <!-- Left Column: Steps 1 & 2 (Setup & Input) -->
+      <div class="left-column">
+        <div id="editingBanner" class="editing-banner hidden">
+          <span id="editingBannerText">သိမ်းထားသော စာရင်းကို ပြင်ဆင်နေပါသည်</span>
+          <button type="button" id="cancelEditBtn" class="btn btn-ghost btn-sm">အသစ်အနေနဲ့လုပ်မည်</button>
+        </div>
+
+        <!-- Step 1: People Count -->
+        <section class="card step-card" aria-labelledby="step1Title">
+          <div class="card-header">
+            <div>
+              <span class="step-badge" id="step1Badge">အဆင့် ၁</span>
+              <h2 class="card-title" id="step1Title">လူဦးရေ ရွေးချယ်ပါ</h2>
+            </div>
+            <button type="button" id="resetAllBtn" class="btn btn-ghost btn-sm">အစကပြန်စမည်</button>
+          </div>
+          <p class="card-hint" id="step1Hint">စုစုပေါင်း ပါဝင်မည့် သူငယ်ချင်း အရေအတွက်ကို ထည့်ပါ (အနည်းဆုံး ၂ ဦး)</p>
+
+          <div class="people-count-row">
+            <div class="preset-counts" id="presetCounts">
+              <button type="button" class="preset-btn" data-count="2">2</button>
+              <button type="button" class="preset-btn active" data-count="3">3</button>
+              <button type="button" class="preset-btn" data-count="4">4</button>
+              <button type="button" class="preset-btn" data-count="5">5</button>
+              <button type="button" class="preset-btn" data-count="6">6</button>
+            </div>
+
+            <div class="stepper-box">
+              <button type="button" id="decreasePeopleBtn" class="stepper-btn"
+                aria-label="Decrease people count">−</button>
+              <div class="stepper-input-wrap">
+                <input type="number" id="peopleCountInput" min="2" max="50" value="3" inputmode="numeric"
+                  aria-label="People count" />
+                <span id="peopleUnitLabel" class="stepper-unit">ဦး</span>
+              </div>
+              <button type="button" id="increasePeopleBtn" class="stepper-btn"
+                aria-label="Increase people count">+</button>
+            </div>
+          </div>
+
+          <div class="names-section">
+            <div class="names-section-title" id="namesOptionalTitle">ပါဝင်သူ နာမည်များ (ထည့်လိုကထည့်ပါ)</div>
+            <div id="peopleNamesGrid" class="people-names-grid"></div>
+          </div>
+        </section>
+
+        <!-- Step 2: Purchases by Item / Person -->
+        <section class="card step-card" aria-labelledby="step2Title">
+          <div class="card-header">
+            <div>
+              <span class="step-badge" id="step2Badge">အဆင့် ၂</span>
+              <h2 class="card-title" id="step2Title">ဝယ်တဲ့ ပစ္စည်းအလိုက် ထည့်သွင်းပါ</h2>
+            </div>
+            <div class="mode-toggle" role="group" aria-label="Entry Mode">
+              <button type="button" class="mode-btn active" data-mode="item" id="modeByItemBtn">ပစ္စည်းအလိုက်</button>
+              <button type="button" class="mode-btn" data-mode="person" id="modeByPersonBtn">လူအလိုက်</button>
+            </div>
+          </div>
+          <p class="card-hint" id="step2Hint">
+            နာမည် (ထည့်လိုကထည့်) ကို အပေါ်တွင်ပြင်နိုင်ပြီး အောက်တွင် ဝယ်သူ + ပစ္စည်းအမည် + ငွေပမာဏ တို့ကို တစ်ခုချင်း
+            ထည့်ပါ
+          </p>
+
+          <div id="itemsLedger" class="items-ledger"></div>
+          <div id="peopleList" class="people-list hidden"></div>
+
+          <div class="add-row-footer">
+            <button type="button" id="addGlobalItemBtn" class="btn btn-secondary btn-full">+ ပစ္စည်းအသစ်
+              ထပ်ထည့်မည်</button>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right Column: Step 3 (Live Results, Settlement & Save by Date) -->
+      <div class="right-column">
+        <section class="card result-card" aria-labelledby="step3Title">
+          <div class="card-header">
+            <div>
+              <span class="step-badge step-badge-accent" id="step3Badge">အဆင့် ၃</span>
+              <h2 class="card-title" id="step3Title">တွက်ချက်မှု ရလဒ်</h2>
+            </div>
+            <button type="button" id="copySummaryBtn" class="btn btn-secondary btn-sm">စာရင်း Copy ကူးမည်</button>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-box">
+              <span class="kpi-label" id="totalSpentLabel">စုစုပေါင်း စိုက်ငွေ</span>
+              <strong class="kpi-value tabular-nums" id="totalSpentValue">0 Ks</strong>
+            </div>
+            <div class="kpi-box kpi-box-highlight">
+              <span class="kpi-label" id="perPersonLabel">တစ်ဦးကျသင့်ငွေ</span>
+              <strong class="kpi-value tabular-nums" id="perPersonValue">0 Ks</strong>
+            </div>
+          </div>
+
+          <div class="formula-pill" id="formulaPill">
+            <span class="formula-prefix" id="formulaHintPrefix">တွက်ချက်ပုံ —</span>
+            <span id="formulaText" class="tabular-nums"></span>
+          </div>
+
+          <div class="result-section">
+            <h3 class="subsection-title" id="personBreakdownTitle">တစ်ဦးချင်း ရှင်းတမ်း</h3>
+            <div id="breakdownList" class="breakdown-list"></div>
+          </div>
+
+          <div class="result-section">
+            <h3 class="subsection-title" id="transfersTitle">ဘယ်သူက ဘယ်သူ့ကို ရှင်းပေးရမလဲ</h3>
+            <div id="transfersList" class="transfers-list"></div>
+          </div>
+
+          <!-- Save by Date -->
+          <form id="saveBillForm" class="save-box">
+            <h3 class="subsection-title" id="saveSectionTitle">ရက်စွဲဖြင့် သိမ်းဆည်းမည်</h3>
+            <div class="save-fields">
+              <label class="field">
+                <span class="field-label" id="dateLabel">ရက်စွဲ</span>
+                <input type="date" id="billDateInput" required />
+              </label>
+              <label class="field field-grow">
+                <span class="field-label" id="titleLabel">မှတ်ချက် / ခေါင်းစဉ် (ထည့်လိုကထည့်)</span>
+                <input type="text" id="billTitleInput" maxlength="80"
+                  placeholder="ဥပမာ - သူငယ်ချင်းများ ညစာ / ကော်ဖီဆိုင်" />
+              </label>
+            </div>
+            <div class="save-actions">
+              <button type="submit" id="saveBillBtn" class="btn btn-primary btn-full">ရက်စွဲဖြင့် သိမ်းမည်</button>
+            </div>
+          </form>
+        </section>
+      </div>
+    </main>
+
+    <!-- Saved Bills History Grouped by Date -->
+    <section class="card history-card" aria-labelledby="historyTitle">
+      <div class="history-header">
+        <div>
+          <h2 class="card-title" id="historyTitle">ရက်စွဲအလိုက် သိမ်းထားသော စာရင်းများ</h2>
+        </div>
+
+        <div class="history-filters">
+          <div class="filter-date-group">
+            <label class="sr-only" for="filterDateInput" id="filterDateLabel">ရက်စွဲစစ်ရန်</label>
+            <input type="date" id="filterDateInput" class="input-compact" />
+            <button type="button" id="clearDateFilterBtn" class="btn btn-ghost btn-sm">အားလုံး</button>
+          </div>
+          <input type="search" id="searchHistoryInput" class="input-compact search-input"
+            placeholder="ခေါင်းစဉ် သို့မဟုတ် နာမည် ရှာရန်..." />
+        </div>
+      </div>
+
+      <div id="historyContainer" class="history-container"></div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+
+</html>
